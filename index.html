@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista della Spesa · Capodanno 2026</title>
+  <!-- Font di sistema con caricamento opzionale di Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f3eee5;
+      --border: #e6dfd3;
+      --border-strong: #d4cab8;
+      --text: #1f201e;
+      --text-muted: #61605a;
+      --burgundy: #742235;
+      --burgundy-dark: #591827;
+      --burgundy-soft: #f7ecef;
+      --gold: #b08944;
+      --gold-soft: #f8f2e4;
+      --gold-text: #735721;
+      --green: #2c5e42;
+      --green-soft: #ebf4ee;
+      --green-border: #c2dbc9;
+      --danger: #9e2a2b;
+      --danger-soft: #fbecec;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 2px 10px rgba(31, 32, 30, 0.045);
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 92px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    /* Header sticky compatto */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .header-titles h1 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .header-titles p {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .counter-pill {
+      flex-shrink: 0;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy) 0%, var(--gold) 60%, var(--green) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Container principale */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 16px;
+      background: #f5f0e7;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      letter-spacing: -0.01em;
+    }
+
+    .section-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Selettori rapidi (segmented control) */
+    .selectors-bar {
+      padding: 14px 16px;
+      background: #fcfaf6;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .selectors-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .selector-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .selector-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 40px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--burgundy);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Righe prodotto */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #efebe3;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.18s ease;
+    }
+
+    .item-row:last-child {
+      border-bottom: none;
+    }
+
+    .item-row:hover {
+      background: #fcfaf6;
+    }
+
+    .item-row.checked {
+      background: var(--green-soft);
+      opacity: 0.78;
+    }
+
+    .item-row.checked .item-name {
+      text-decoration: line-through;
+      color: var(--green);
+    }
+
+    .checkbox-hit {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      margin: -10px 0 -10px -10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkbox-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--border-strong);
+      background: #ffffff;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .item-row.checked .checkbox-box {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-bottom: 3px;
+    }
+
+    .item-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .item-qty {
+      display: inline-block;
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      border: 1px solid #e6ced4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .item-row.checked .item-qty {
+      background: #ffffff;
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .item-detail {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* Sezione 3 — Già acquistati */
+    .already-card {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      padding: 14px 16px;
+    }
+
+    .already-title {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .already-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .already-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .already-chip span {
+      text-decoration: line-through;
+    }
+
+    /* Sezione 4 — Da verificare a casa (accordion leggero) */
+    .home-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 48px;
+      user-select: none;
+    }
+
+    .home-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chevron {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .home-details[open] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .home-details .item-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .home-row {
+      padding: 12px 16px;
+    }
+
+    .home-row .item-name {
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    /* Barra azioni fissa in basso */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 18px rgba(31, 32, 30, 0.06);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.9fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 46px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn.primary {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #ffffff;
+    }
+
+    .action-btn.primary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .action-btn.danger {
+      color: var(--danger);
+    }
+
+    .action-btn.danger:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    /* Conferma inline per Azzera */
+    .inline-confirm {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--danger-soft);
+      border: 1px solid #e6baba;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .inline-confirm.open {
+      display: flex;
+    }
+
+    .confirm-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .mini-btn.cancel {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .mini-btn.confirm {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Toast discreto */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Layout di stampa pulito */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        padding-bottom: 0;
+      }
+
+      .sticky-header {
+        position: static;
+        background: #ffffff;
+        border-bottom: 2px solid #742235;
+        padding: 0 0 10px;
+        margin-bottom: 12px;
+      }
+
+      .progress-track,
+      .selectors-bar,
+      .bottom-bar,
+      .toast,
+      .chevron {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        gap: 12px;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #cccccc;
+        break-inside: avoid;
+      }
+
+      .section-head {
+        background: #f4f4f4 !important;
+      }
+
+      .item-row {
+        padding: 9px 14px;
+        break-inside: avoid;
+      }
+
+      .checkbox-box {
+        border-color: #444444;
+      }
+
+      .item-row.checked {
+        opacity: 0.65;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Sticky -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="header-titles">
+          <h1>Lista della Spesa · Capodanno 2026</h1>
+          <p>6 persone · antipasti e secondo · anti-spreco</p>
+        </div>
+        <div class="counter-pill" id="counterPill">0 / 9 da comprare</div>
+      </div>
+      <div class="progress-track" aria-label="Avanzamento spesa">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Sezione 1 — Antipasti -->
+    <section class="card" aria-label="Antipasti">
+      <div class="section-head">
+        <h2>Antipasti</h2>
+        <span class="section-badge" id="badgeAntipasti">0 / 6</span>
+      </div>
+      <div class="item-list" id="listAntipasti"></div>
+    </section>
+
+    <!-- Sezione 2 — Cotechino, Salsicce e Lenticchie -->
+    <section class="card" aria-label="Cotechino, Salsicce e Lenticchie">
+      <div class="section-head">
+        <h2>Cotechino, Salsicce e Lenticchie</h2>
+        <span class="section-badge" id="badgeSecondo">0 / 3</span>
+      </div>
+      <div class="selectors-bar">
+        <div class="selector-group">
+          <span class="selector-label">Lenticchie</span>
+          <div class="segmented" role="group" aria-label="Tipo di lenticchie">
+            <button type="button" class="seg-btn active" data-opt="lenticchie" data-val="secche">Secche</button>
+            <button type="button" class="seg-btn" data-opt="lenticchie" data-val="barattolo">In barattolo</button>
+          </div>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">Condimento lenticchie</span>
+          <div class="segmented" role="group" aria-label="Condimento lenticchie">
+            <button type="button" class="seg-btn active" data-opt="condimento" data-val="bianco">In bianco</button>
+            <button type="button" class="seg-btn" data-opt="condimento" data-val="passata">Con passata</button>
+          </div>
+        </div>
+      </div>
+      <div class="item-list" id="listSecondo"></div>
+    </section>
+
+    <!-- Sezione 3 — Già acquistati -->
+    <section class="card already-card" aria-label="Già acquistati">
+      <h2 class="already-title">Già acquistati</h2>
+      <div class="already-chips">
+        <span class="already-chip">✓ <span>Cremini</span></span>
+        <span class="already-chip">✓ <span>Olive al tartufo</span></span>
+        <span class="already-chip">✓ <span>Plumcake salato</span></span>
+        <span class="already-chip">✓ <span>Miele</span></span>
+      </div>
+    </section>
+
+    <!-- Sezione 4 — Da verificare a casa -->
+    <details class="card home-details" id="homeDetails">
+      <summary>
+        <span>Da verificare a casa</span>
+        <span class="summary-right">
+          <span class="section-badge" id="badgeHome">0 / 5</span>
+          <span class="chevron">▼</span>
+        </span>
+      </summary>
+      <div class="item-list" id="listHome"></div>
+    </details>
+
+  </main>
+
+  <!-- Barra azioni fissa in basso -->
+  <div class="bottom-bar" role="region" aria-label="Azioni lista">
+    <div class="bottom-inner">
+      <div class="inline-confirm" id="resetConfirm" role="alert">
+        <span>Azzerare tutte le spunte?</span>
+        <div class="confirm-btns">
+          <button type="button" class="mini-btn cancel" id="cancelResetBtn">Annulla</button>
+          <button type="button" class="mini-btn confirm" id="confirmResetBtn">Azzera</button>
+        </div>
+      </div>
+      <div class="bottom-actions">
+        <button type="button" class="action-btn primary" id="copyBtn">Copia lista</button>
+        <button type="button" class="action-btn" id="printBtn">Stampa</button>
+        <button type="button" class="action-btn danger" id="resetBtn">Azzera</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast discreto -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'capodanno_2026_essenziale_v1';
+
+      const ANTIPASTI_ITEMS = [
+        {
+          id: 'pasta_sfoglia',
+          name: 'Pasta sfoglia',
+          qty: '1 rotolo (~230 g)',
+          detail: 'Per ~12 cornettini mini (2 a testa)'
+        },
+        {
+          id: 'prosciutto_cotto',
+          name: 'Prosciutto cotto a fette',
+          qty: '100 g',
+          detail: 'Ripieno cornettini'
+        },
+        {
+          id: 'philadelphia_light',
+          name: 'Philadelphia Light',
+          qty: '100 g (vaschetta piccola)',
+          detail: 'Ripieno cornettini'
+        },
+        {
+          id: 'salamino',
+          name: 'Salamino da affettare',
+          qty: '1 pezzo piccolo (~150–200 g)',
+          detail: 'Da tagliare per il tagliere'
+        },
+        {
+          id: 'formaggio_morbido',
+          name: 'Formaggio morbido o semi-stagionato',
+          qty: '~200 g',
+          detail: 'Es. caciotta, fontina, pecorino fresco o brie'
+        },
+        {
+          id: 'formaggio_stagionato',
+          name: 'Formaggio stagionato',
+          qty: '~200–250 g',
+          detail: 'Es. Parmigiano Reggiano o pecorino stagionato (da abbinare al miele già preso)'
+        }
+      ];
+
+      const HOME_ITEMS = [
+        { id: 'home_olio', name: "Olio extravergine d'oliva" },
+        { id: 'home_sale', name: 'Sale' },
+        { id: 'home_pepe', name: 'Pepe nero' },
+        { id: 'home_alloro_rosmarino', name: 'Alloro o rosmarino' },
+        { id: 'home_aglio', name: 'Aglio (facoltativo, per le lenticchie)' }
+      ];
+
+      const DEFAULT_STATE = {
+        options: {
+          lenticchie: 'secche',   // 'secche' | 'barattolo'
+          condimento: 'bianco'    // 'bianco' | 'passata'
+        },
+        checked: {},
+        homeChecked: {}
+      };
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return {
+            options: {
+              lenticchie: parsed.options && parsed.options.lenticchie === 'barattolo' ? 'barattolo' : 'secche',
+              condimento: parsed.options && parsed.options.condimento === 'passata' ? 'passata' : 'bianco'
+            },
+            checked: parsed.checked && typeof parsed.checked === 'object' ? parsed.checked : {},
+            homeChecked: parsed.homeChecked && typeof parsed.homeChecked === 'object' ? parsed.homeChecked : {}
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignora eventuali errori di quota o permessi
+        }
+      }
+
+      function getSecondoItems() {
+        const items = [
+          {
+            id: 'cotechino',
+            name: 'Cotechino',
+            qty: '1 pezzo da 500 g',
+            detail: '~80 g a testa'
+          },
+          {
+            id: 'salsicce',
+            name: 'Salsicce',
+            qty: '500–600 g',
+            detail: 'Circa 6 pezzi (1 a testa; 450–500 g se porzioni ridotte)'
+          },
+          {
+            id: 'lenticchie',
+            name: 'Lenticchie',
+            qty: state.options.lenticchie === 'secche'
+              ? '250–300 g'
+              : '2 barattoli da 400 g lordi',
+            detail: state.options.lenticchie === 'secche'
+              ? 'Poco più di metà pacco da 500 g'
+              : '~480 g sgocciolati'
+          }
+        ];
+
+        if (state.options.condimento === 'passata') {
+          items.push({
+            id: 'passata',
+            name: 'Passata di pomodoro',
+            qty: '1 bottiglietta piccola da 350 ml',
+            detail: 'Per condire le lenticchie'
+          });
+        }
+
+        return items;
+      }
+
+      function createItemRow(item, isChecked, onToggle, extraClass) {
+        const row = document.createElement('div');
+        row.className = 'item-row' + (extraClass ? ' ' + extraClass : '') + (isChecked ? ' checked' : '');
+        row.setAttribute('role', 'checkbox');
+        row.setAttribute('aria-checked', isChecked ? 'true' : 'false');
+        row.setAttribute('tabindex', '0');
+
+        const hit = document.createElement('div');
+        hit.className = 'checkbox-hit';
+        const box = document.createElement('div');
+        box.className = 'checkbox-box';
+        box.textContent = isChecked ? '✓' : '';
+        hit.appendChild(box);
+
+        const body = document.createElement('div');
+        body.className = 'item-body';
+
+        const top = document.createElement('div');
+        top.className = 'item-top';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'item-name';
+        nameEl.textContent = item.name;
+        top.appendChild(nameEl);
+
+        if (item.qty) {
+          const qtyEl = document.createElement('span');
+          qtyEl.className = 'item-qty';
+          qtyEl.textContent = item.qty;
+          top.appendChild(qtyEl);
+        }
+
+        body.appendChild(top);
+
+        if (item.detail) {
+          const detailEl = document.createElement('div');
+          detailEl.className = 'item-detail';
+          detailEl.textContent = item.detail;
+          body.appendChild(detailEl);
+        }
+
+        row.appendChild(hit);
+        row.appendChild(body);
+
+        row.addEventListener('click', onToggle);
+        row.addEventListener('keydown', function (e) {
+          if (e.key === ' ' || e.key === 'Enter') {
+            e.preventDefault();
+            onToggle();
+          }
+        });
+
+        return row;
+      }
+
+      function render() {
+        const secondoItems = getSecondoItems();
+        const allBuyItems = ANTIPASTI_ITEMS.concat(secondoItems);
+        const total = allBuyItems.length;
+        const done = allBuyItems.filter(function (it) { return Boolean(state.checked[it.id]); }).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+        // Progresso in alto
+        document.getElementById('counterPill').textContent = done + ' / ' + total + ' da comprare';
+        document.getElementById('progressFill').style.width = pct + '%';
+
+        // Stato selettori
+        document.querySelectorAll('.seg-btn').forEach(function (btn) {
+          btn.classList.toggle('active', state.options[btn.dataset.opt] === btn.dataset.val);
+        });
+
+        // Antipasti
+        const antList = document.getElementById('listAntipasti');
+        antList.innerHTML = '';
+        let antDone = 0;
+        ANTIPASTI_ITEMS.forEach(function (it) {
+          const isChecked = Boolean(state.checked[it.id]);
+          if (isChecked) antDone++;
+          antList.appendChild(createItemRow(it, isChecked, function () { toggleItem(it.id); }));
+        });
+        document.getElementById('badgeAntipasti').textContent = antDone + ' / ' + ANTIPASTI_ITEMS.length;
+
+        // Cotechino, Salsicce e Lenticchie
+        const secList = document.getElementById('listSecondo');
+        secList.innerHTML = '';
+        let secDone = 0;
+        secondoItems.forEach(function (it) {
+          const isChecked = Boolean(state.checked[it.id]);
+          if (isChecked) secDone++;
+          secList.appendChild(createItemRow(it, isChecked, function () { toggleItem(it.id); }));
+        });
+        document.getElementById('badgeSecondo').textContent = secDone + ' / ' + secondoItems.length;
+
+        // Da verificare a casa
+        const homeList = document.getElementById('listHome');
+        homeList.innerHTML = '';
+        let homeDone = 0;
+        HOME_ITEMS.forEach(function (it) {
+          const isChecked = Boolean(state.homeChecked[it.id]);
+          if (isChecked) homeDone++;
+          homeList.appendChild(createItemRow(it, isChecked, function () { toggleHomeItem(it.id); }, 'home-row'));
+        });
+        document.getElementById('badgeHome').textContent = homeDone + ' / ' + HOME_ITEMS.length;
+      }
+
+      function toggleItem(id) {
+        if (state.checked[id]) {
+          delete state.checked[id];
+        } else {
+          state.checked[id] = true;
+        }
+        saveState();
+        render();
+      }
+
+      function toggleHomeItem(id) {
+        if (state.homeChecked[id]) {
+          delete state.homeChecked[id];
+        } else {
+          state.homeChecked[id] = true;
+        }
+        saveState();
+        render();
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyList() {
+        const secondoItems = getSecondoItems();
+        const lines = [
+          '*Lista della Spesa · Capodanno 2026*',
+          '6 persone · antipasti e secondo',
+          '',
+          '*Antipasti*'
+        ];
+
+        ANTIPASTI_ITEMS.forEach(function (it) {
+          const mark = state.checked[it.id] ? '[x]' : '[ ]';
+          lines.push(mark + ' ' + it.name + ' — ' + it.qty + ' (' + it.detail + ')');
+        });
+
+        lines.push('');
+        lines.push('*Cotechino, Salsicce e Lenticchie*');
+
+        secondoItems.forEach(function (it) {
+          const mark = state.checked[it.id] ? '[x]' : '[ ]';
+          lines.push(mark + ' ' + it.name + ' — ' + it.qty + ' (' + it.detail + ')');
+        });
+
+        const text = lines.join('\n');
+
+        const fallbackCopy = function () {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('Lista copiata');
+          } catch (err) {
+            showToast('Impossibile copiare');
+          }
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Lista copiata');
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      // Selettori Lenticchie / Condimento
+      document.querySelectorAll('.seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.options[btn.dataset.opt] = btn.dataset.val;
+          saveState();
+          render();
+        });
+      });
+
+      // Azioni in basso
+      document.getElementById('copyBtn').addEventListener('click', copyList);
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Conferma inline per Azzera
+      const resetConfirm = document.getElementById('resetConfirm');
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        resetConfirm.classList.toggle('open');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', function () {
+        resetConfirm.classList.remove('open');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', function () {
+        state.checked = {};
+        state.homeChecked = {};
+        saveState();
+        resetConfirm.classList.remove('open');
+        render();
+        showToast('Spunte azzerate');
+      });
+
+      // Inizializzazione
+      render();
+    })();
+  </script>
+</body>
+</html>
